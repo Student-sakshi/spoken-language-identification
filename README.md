@@ -1,38 +1,62 @@
-# Spoken Language Identification using Deep Learning
+# Indic Language Identification from Speech
 
-This project was developed as part of the Neural Networks and Translational Informatics (NNTI) course.
+This project was developed as part of the **Neural Networks and Translational Informatics (NNTI)** course.
 
-## Objective
-Build a model capable of automatically identifying the spoken language from an audio recording.
+## Overview
+
+Deep learning-based spoken language identification using the **MMS-300M** multilingual speech model to classify recordings across 22 Indic languages.
 
 ## Dataset
-NNTI speech dataset containing recordings from 22 Indic languages.
+
+NNTI speech dataset containing audio recordings from **22 Indic languages**.
 
 ## Model
-Fine-tuned pretrained multilingual speech model:
-facebook/mms-300m
 
-## Tools Used
-- Python
-- HuggingFace Transformers
-- PyTorch
-- librosa
-- scikit-learn
+- **facebook/mms-300m**
+- Fine-tuned for multilingual spoken language classification
 
-## Workflow
+## Tools and Methods
 
-1. Audio preprocessing and resampling to 16 kHz
-2. Feature extraction using AutoFeatureExtractor
-3. Fine-tuning MMS-300M model for classification
-4. Audio augmentation
-   - speed perturbation
-   - pitch shifting
-   - amplitude scaling
-5. Model training and evaluation
+- **Programming:** Python
+- **Deep learning:** PyTorch
+- **Speech modelling:** HuggingFace Transformers
+- **Audio processing:** librosa
+- **Evaluation:** scikit-learn
+- **Experiment tracking:** Weights & Biases
+
+## Analysis Workflow
+
+**Audio Dataset → 16 kHz Resampling → Audio Preprocessing & Augmentation → MMS-300M Feature Extraction → Fine-tuning → Validation → Confusion Matrix & Classification Report**
+
+### Audio Augmentation
+
+Training audio was augmented using:
+
+- Speed perturbation
+- Pitch shifting
+- Amplitude scaling
+
+Validation data was evaluated without augmentation.
+
+## Training
+
+The MMS-300M model was fine-tuned using a maximum audio duration of 7 seconds, learning rate of `3e-5`, batch size of `8`, gradient accumulation of `2`, and `6` training epochs.
 
 ## Results
-The model achieved approximately 27–34% validation accuracy across 22 languages, significantly outperforming the random baseline.
+
+The model achieved approximately **27–34% validation accuracy** across the 22-language classification task, substantially exceeding the random baseline.
+
+## Repository Contents
+
+The repository contains:
+
+- Training and evaluation script
+- Model configuration
+- Confusion matrix
+- Classification report
+- Project documentation
 
 ## Author
-Sakshi Parate  
-MS Bioinformatics – Saarland University
+
+**Sakshi Parate**  
+M.Sc. Bioinformatics, Saarland University
